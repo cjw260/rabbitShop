@@ -7,6 +7,7 @@
       height: 60px;
       display: flex;
       align-items: center;
+     
     "
   >
     <div
@@ -32,7 +33,7 @@
 <script setup>
 </script>
 
-<style>
+<style scoped>
 .choose {
   display: flex;
   align-items: center;

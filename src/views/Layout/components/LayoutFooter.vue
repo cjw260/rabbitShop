@@ -131,7 +131,7 @@
           <div class="us1-items">友情链接</div>
         </div>
       </div>
-      <div style="display: flex;justify-content: center;color: #d3d0cc;">
+      <div style="display: flex; justify-content: center; color: #d3d0cc">
         CopyRight @ 小兔鲜儿
       </div>
     </div>
@@ -141,7 +141,7 @@
 <script setup>
 </script>
 
-<style>
+<style scoped>
 * {
   border: 0;
   margin: 0;
