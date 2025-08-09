@@ -3,16 +3,40 @@ import { onMounted, ref } from "vue";
 import { getDetailListAPI } from "@/apis/detail.js";
 import { useRoute } from "vue-router";
 import DetailHot from "./components/DetailHot.vue";
-import ImageView from "@/components/ImageView/index-image.vue"
+import { useCartStore } from "@/stores/cart";
+import { ElMessage } from "element-plus";
+const cartStore = useCartStore();
 const route = useRoute();
 const detailList = ref({});
 
+const count = ref(1);
 const getDetailList = async () => {
   const res = await getDetailListAPI(route.params.id);
   detailList.value = res.result;
-  console.log(detailList.value);
+};
+let skuObj = {};
+const skuChange = (sku) => {
+  skuObj = sku;
 };
 onMounted(() => getDetailList());
+const handleChange = () => {
+};
+const handleAddGood = () => {
+  console.log(skuObj)
+  if (skuObj.skuId) {
+    cartStore.addCart({
+      id: detailList.value.id,
+      name: detailList.value.name,
+      picture: detailList.value.mainPictures[0],
+      price: detailList.value.price,
+      count: count.value,
+      skuId: skuObj.skuId,
+      attrsText: skuObj.specsText,
+      selected: true
+    });
+    ElMessage.success("商品添加成功")
+  }else ElMessage.warning("请选择商品规格！")
+};
 </script>
 
 <template>
@@ -52,8 +76,16 @@ onMounted(() => getDetailList());
         "
       >
         <div class="detailMainContainer-left" style="width: 50%">
-          <div class="imgDisplay" style="width: 100%;height: 440px;display: flex;justify-content: center;">
-            <ImageView></ImageView>
+          <div
+            class="imgDisplay"
+            style="
+              width: 100%;
+              height: 440px;
+              display: flex;
+              justify-content: center;
+            "
+          >
+            <XtxImageView :image-list="detailList.mainPictures"></XtxImageView>
           </div>
 
           <div
@@ -137,8 +169,16 @@ onMounted(() => getDetailList());
               </div>
             </div>
           </div>
+          <div>
+            <XtxSku :goods="detailList" @change="skuChange"></XtxSku>
+          </div>
+          <div>
+            <el-input-number v-model="count" :min="1" @change="handleChange" />
+          </div>
           <div style="width: 100%; margin-top: 15px">
-            <el-button style="height: 40px">加入购物车</el-button>
+            <el-button @click="handleAddGood()" style="height: 40px"
+              >加入购物车</el-button
+            >
           </div>
         </div>
       </div>
@@ -147,13 +187,19 @@ onMounted(() => getDetailList());
         style="
           width: 100%;
           margin-top: 10px;
-          
+
           display: flex;
           flex-wrap: wrap;
           justify-content: space-between;
         "
       >
-        <div style="width: 100%;background-color: white;padding: 20px 10px 20px 30px;">
+        <div
+          style="
+            width: 100%;
+            background-color: white;
+            padding: 20px 10px 20px 30px;
+          "
+        >
           <div style="width: 100%; display: flex; align-items: center">
             商品详情
           </div>

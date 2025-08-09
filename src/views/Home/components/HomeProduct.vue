@@ -6,7 +6,6 @@ import GoodsItem from "./GoodsItem.vue";
 const goodsList = ref([]);
 const getGoodsList = async () => {
   const res = await getGoodsAPI();
-  console.log(res);
   goodsList.value = res.result;
 };
 onMounted(() => getGoodsList());

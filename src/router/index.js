@@ -5,6 +5,8 @@ import Category from '@/views/category/index-category.vue'
 import Home from '@/views/Home/index-home.vue'
 import SubCategory from '@/views/SubCategory/index-subCategory.vue'
 import Detail from '@/views/Detail/index-detail.vue'
+import CartList from '@/views/CartList/index-cartList.vue'
+import Checkout from '@/views/Checkout/index-checkout.vue'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -14,7 +16,9 @@ const router = createRouter({
         {path:'',component:Home},
         {path:'category/:id',component:Category},
         {path:'category/sub/:id',component:SubCategory},
-        {path:'Detail/:id',component:Detail}
+        {path:'Detail/:id',component:Detail},
+        {path:'cart',component:CartList},
+        {path:'checkout',component:Checkout}
       ]
     },{
       path:'/login',
